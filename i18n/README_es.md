@@ -140,8 +140,8 @@ pero se proporcionan aquí como ejemplos del estilo preferido.
   ```elixir
   def some_function(some_data) do
     some_data
-      |> other_function()
-      |> List.first()
+    |> other_function()
+    |> List.first()
   end
 
   def some_function do
@@ -564,6 +564,8 @@ una práctica generalmente preferida.
 * <a name="unless-with-else"></a>
   Nunca utilizar `unless` con `else`.
   Reescribir poniendo el caso positivo primero.
+  Desde Elixir 1.18, `unless` está obsoleto de forma gradual (_soft-deprecated_): en
+  código nuevo es preferible `if`, y `mix format --migrate` reescribe el existente.
   <sup>[[enlace](#unless-with-else)]</sup>
 
   ```elixir
@@ -717,20 +719,19 @@ Esta guía sigue las [Convenciones de nomenclatura] de la documentación de Elix
   ```
 
 * <a name="private-functions-with-same-name-as-public"></a>
-  Las funciones privadas no deben tener el mismo nombre que una función pública`.
+  Las funciones privadas no deben tener el mismo nombre que una función pública.
   El patrón `def name` y `defp do_name` ya no se recomienda.
 
-  Usualmente uno puede tratar de encontrar m´ás nombres descriptivos concentrandose en
+  Usualmente uno puede tratar de encontrar nombres más descriptivos concentrándose en
+  las diferencias.
   <sup>[[enlace](#private-functions-with-same-name-as-public)]</sup>
 
   ```elixir
   def sum(list), do: sum_total(list, 0)
 
-
   # private functions
   defp sum_total([], total), do: total
   defp sum_total([head | tail], total), do: sum_total(tail, head + total)
-
   ```
 
 ### Comentarios
